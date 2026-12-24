@@ -11,6 +11,8 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "concurrently": "^10.1.0"
+    "@boxicons/react": "^3.0.0",
+    "concurrently": "^10.1.0",
+    "motion": "^15.0.3"
   }
 }

@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef1ed;
+  --foreground: #171916;
+  --surface: #f7f8f4;
+  --surface-muted: #e4e8e2;
+  --ink: #171916;
+  --muted: #788078;
+  --acid: #d7ff21;
+  --acid-soft: #eafa9c;
+  --teal: #01FFA2;
+  --teal-soft: #d2f3ed;
+  --coral: #f28a70;
+  --coral-soft: #fbe0d6;
+  --violet: #9f96ee;
+  --violet-soft: #e4e0fa;
+  --line: #cbd1c9;
 }
 
 @theme inline {
+
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-acid: var(--acid);
+  --color-acid-soft: var(--acid-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-line: var(--line);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono-ui);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
+  background-image:
+    linear-gradient(rgba(99, 111, 101, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 111, 101, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hud-panel {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: 5px 5px 0 rgba(71, 79, 71, 0.13);
+}
+
+
+
+.overview-card--v1 {
+  border-left: 4px solid var(--acid);
+}
+
+.overview-card--v2 {
+  border-left: 4px solid var(--teal);
+}
+
+.overview-card--v3 {
+  border-left: 4px solid var(--coral);
+}
+
+.overview-card--v4 {
+  border-left: 4px solid var(--violet);
+}
+
+.overview-card-icon--v1{
+  background-color: var(--acid);
+}
+.overview-card-icon--v2{
+  background-color: var(--teal);
+}
+.overview-card-icon--v3{
+  background-color: var(--coral);
+}
+.overview-card-icon--v4{
+  background-color: var(--violet);
+}
+
+
+
+.eyebrow,
+th,
+input,
+button {
+  font-family: var(--font-mono-ui), monospace;
+}
+
+@utility clip-cut-corner-* {
+  --size: --value([length]);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--size)) 0,
+    100% var(--size),
+    100% 100%,
+    0 100%
+  );
 }
