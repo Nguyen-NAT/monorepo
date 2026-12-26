@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@boxicons/react": "^3.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
     "concurrently": "^10.1.0",
     "motion": "^15.0.3"
   }
