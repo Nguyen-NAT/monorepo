@@ -3,7 +3,7 @@ import { IsString } from "class-validator";
 
 export class HeaderDto {
     @IsString()
-    @Expose({ name: 'accessToken' })
+    @Expose({ name: 'access-token' })
     accessToken: string;
 
 }

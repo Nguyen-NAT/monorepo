@@ -13,16 +13,10 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true, 
     forbidNonWhitelisted: true,
-    // always: true, // áp dụng validation cho tất cả các property, kể cả những property ko có groups
-    
-    transform: true, // chuyển đổi kiểu dữ liệu từ string sang các kiểu dữ liệu dựa trên các decorator của class-validator
-    
+    validateCustomDecorators: true, 
+    transform: true, 
     transformOptions: { enableImplicitConversion: true }, 
-    // cho phép chuyển đổi kiểu dữ liệu từ string sang các 
-    // kiểu dữ liệu dựa trên các decorator của class-validator 
-    // mà không cần phải khai báo @Type(() => Number) ở từng property
-
-    // strictGroups: true, // chỉ áp dụng validation cho các property có groups được khai báo
+    
   }));
 
   await app.listen(process.env.PORT ?? 3001);

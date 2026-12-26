@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Header, Headers, Param, ParseBoolPipe, ParseIntPipe, Patch, Post, Query, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseBoolPipe, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 
 import { createPropertyDto } from './dto/createProperty.dto.js';
 import { IdIntDto } from './dto/IdInt.dto.js';
 import { HeaderDto } from './dto/header.dto.js';
+import { ReqHeader } from '../pipes/reqHeader.js';
 
 @Controller('property')
 export class PropertyController {
@@ -31,10 +32,9 @@ export class PropertyController {
     // custom validation pipe có thể nhét luôn vào decorator Param giống như ParseIntPipe
     Update(
         @Body() body: createPropertyDto, 
-        @Param() id: IdIntDto,// this just a custom validation pipe, can use numbe instead
-        @Headers() headers: HeaderDto // 'host' 
+        @Param('id', ParseIntPipe) id: number,
+        @ReqHeader(HeaderDto) header: HeaderDto
     ) { 
-        console.log('idurl', id);
-        return headers;
+        return header;
     }
 }
