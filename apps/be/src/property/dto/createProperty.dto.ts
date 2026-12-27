@@ -6,10 +6,12 @@ export class createPropertyDto {
     // @Length(1, 50, {groups: ['update']})
     name: string;
     
-    @IsInt() //{always: true}
-    @IsPositive()
-    area: number;
-
     @IsString()//{always: true}
     description: string;
+
+    @IsInt() //{always: true}
+    @IsPositive()
+    price: number;
+
+    
 }

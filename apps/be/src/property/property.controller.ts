@@ -4,28 +4,33 @@ import { createPropertyDto } from './dto/createProperty.dto.js';
 import { IdIntDto } from './dto/IdInt.dto.js';
 import { HeaderDto } from './dto/header.dto.js';
 import { ReqHeader } from '../pipes/reqHeader.js';
+import { PropertyService } from './property.service.js';
 
 @Controller('property')
 export class PropertyController {
+
+    constructor(private propertyService: PropertyService) {
+        
+    }
+
+
     @Get()
-    findAll(): string {
-        return 'This action returns all property';
+    findAll() {
+        // return 'This action returns all property';
+        // sử dụng inject service để gọi hàm findAll
+        return this.propertyService.findAll();
     }
 
     @Get(':id')
-    findOne(@Param('id', ParseIntPipe) id: number, @Query('sort', ParseBoolPipe) sort: boolean): string {
-        // console.log('id', id);
-        console.log('typeof id', typeof id);
-        // console.log('sort', sort);
-        console.log('typeof sort', typeof sort);
-        return `This action returns a #${id} property`;
+    findOne(@Param('id', ParseIntPipe) id: number) { //  @Query('sort', ParseBoolPipe) sort: boolean
+        return this.propertyService.findOne(id);
     }
 
     @Post()
     // @UsePipes(new ValidationPipe({whitelist: true})) // forbidNonWhitelisted: true
     // có thể nhét luôn ValidationPipe vào decorator Body luôn giống như ParseIntpipe
     Create(@Body() body: createPropertyDto) {
-        return body;
+        return this.propertyService.create(body);
     }
 
     @Patch(':id')
@@ -35,6 +40,6 @@ export class PropertyController {
         @Param('id', ParseIntPipe) id: number,
         @ReqHeader(HeaderDto) header: HeaderDto
     ) { 
-        return header;
+        return this.propertyService.update(id, body);
     }
 }
