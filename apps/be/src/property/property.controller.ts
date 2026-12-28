@@ -1,10 +1,11 @@
-import { Body, Controller, Get, Param, ParseBoolPipe, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseBoolPipe, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 
 import { createPropertyDto } from './dto/createProperty.dto.js';
 import { IdIntDto } from './dto/IdInt.dto.js';
 import { HeaderDto } from './dto/header.dto.js';
 import { ReqHeader } from '../pipes/reqHeader.js';
 import { PropertyService } from './property.service.js';
+import { updatePropertyDto } from './dto/updateProperty.dto.js';
 
 @Controller('property')
 export class PropertyController {
@@ -36,10 +37,16 @@ export class PropertyController {
     @Patch(':id')
     // custom validation pipe có thể nhét luôn vào decorator Param giống như ParseIntPipe
     Update(
-        @Body() body: createPropertyDto, 
+        @Body() body: updatePropertyDto, 
         @Param('id', ParseIntPipe) id: number,
-        @ReqHeader(HeaderDto) header: HeaderDto
+        // @ReqHeader(HeaderDto) header: HeaderDto
     ) { 
         return this.propertyService.update(id, body);
+    }
+
+
+    @Delete(':id')
+    Delete(@Param('id', ParseIntPipe) id: number) {
+        return this.propertyService.delete(id);
     }
 }
