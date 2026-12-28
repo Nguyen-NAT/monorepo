@@ -1,5 +1,6 @@
-import { Entity, Column, PrimaryGeneratedColumn, OneToOne, JoinColumn, type Relation } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, OneToOne, JoinColumn, type Relation, OneToMany, ManyToOne } from 'typeorm';
 import { PropertyFeature } from './popertyFreature.entity.js';
+import { User } from './user.entity.js';
 @Entity()
 export class Property {
     @PrimaryGeneratedColumn()
@@ -20,4 +21,8 @@ export class Property {
         propertyFeature => propertyFeature.property, 
         { cascade: true })
     propertyFeature: Relation<PropertyFeature>;
+
+    // FK
+    @ManyToOne(()=> User, (user) => user.properties)
+    user: Relation<User>;
 }

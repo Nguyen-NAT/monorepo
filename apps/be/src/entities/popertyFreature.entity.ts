@@ -41,7 +41,7 @@ export class PropertyFeature {
     
     //FK
     @OneToOne(()=>Property, property => property.propertyFeature)// 2 ways relationship
-    @JoinColumn()
+    @JoinColumn() // dùng cái này cho bên cầm FK
     property: Relation<Property>;
 
 }
