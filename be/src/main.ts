@@ -18,7 +18,7 @@ async function bootstrap() {
     transformOptions: { enableImplicitConversion: true }, 
     
   }));
-
+  // console.log('current db port', process.env.dbPort ?? 3307);
   await app.listen(process.env.PORT ?? 3001);
 }
 await bootstrap();

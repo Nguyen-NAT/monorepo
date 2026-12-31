@@ -3,7 +3,7 @@ import { Body, Controller, Delete, Get, Param, ParseBoolPipe, ParseIntPipe, Patc
 import { createPropertyDto } from './dto/createProperty.dto.js';
 import { IdIntDto } from './dto/IdInt.dto.js';
 import { HeaderDto } from './dto/header.dto.js';
-import { ReqHeader } from '../pipes/reqHeader.js';
+import { ReqHeader } from '../../pipes/reqHeader.js';
 import { PropertyService } from './property.service.js';
 import { updatePropertyDto } from './dto/updateProperty.dto.js';
 

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Property } from '../entities/property.entity.js';
-import { Repository } from 'typeorm/repository/Repository.js';
+import { Property } from '../../model/property.entity.js';
+import { Repository } from 'typeorm';
 import { createPropertyDto } from './dto/createProperty.dto.js';
 import { updatePropertyDto } from './dto/updateProperty.dto.js';
 
