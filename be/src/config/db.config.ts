@@ -26,3 +26,4 @@ export function createDbConfig(): TypeOrmModuleOptions {
     synchronize: true, 
   };
 }
+ 
